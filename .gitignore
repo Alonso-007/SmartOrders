@@ -1,0 +1,59 @@
+# Arquivos e pastas que começam com ponto (.claude, .run, .vs, .vscode, .env...)
+.*
+!.gitignore
+
+# Livro usado como referência
+/Livro - AI Agents com .NET Da IA que responde a IA que executa/
+
+# Compilação
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+*.log
+*.binlog
+
+# Configurações pessoais do editor
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Testes e cobertura
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Configurações locais e segredos
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+*.pem
+*.key
+
+# Publicação
+*.pubxml
+*.pubxml.user
+*.publishsettings
+
+# Cookies gerados pelos exemplos do README
+cookies.txt
+
+# Ferramentas Node.js (MCP Inspector)
+node_modules/
+
+# Sistema operacional
+Thumbs.db
+Desktop.ini

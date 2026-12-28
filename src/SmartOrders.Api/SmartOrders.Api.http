@@ -1,0 +1,6 @@
+@SmartOrders.Api_HostAddress = http://localhost:5229
+
+GET {{SmartOrders.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

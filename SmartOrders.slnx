@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartOrders.Api/SmartOrders.Api.csproj" />
+    <Project Path="src/SmartOrders.Application/SmartOrders.Application.csproj" />
+    <Project Path="src/SmartOrders.Domain/SmartOrders.Domain.csproj" />
+    <Project Path="src/SmartOrders.Infrastructure/SmartOrders.Infrastructure.csproj" />
+    <Project Path="src/SmartOrders.ShippingMcp/SmartOrders.ShippingMcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartOrders.UnitTests/SmartOrders.UnitTests.csproj" />
+  </Folder>
+</Solution>
