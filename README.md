@@ -87,7 +87,6 @@ Todas são **somente de leitura**: o agente não altera pedidos.
 | [SDK do .NET 10](https://dotnet.microsoft.com/download) | Tudo |
 | [Ollama](https://ollama.com/download) | Chat local e busca de políticas, **esta em qualquer provedor** |
 | Cerca de 5,2 GB de disco | Os dois modelos do Ollama |
-| Linux ou WSL | O script `smartorders.sh`. Em outros sistemas, use a [subida manual](#subida-manual) |
 | [Node.js](https://nodejs.org) (opcional) | MCP Inspector, uma tela para testar o servidor MCP |
 | Chave de API da OpenAI ou Anthropic (opcional) | Só para os agentes desses provedores |
 
@@ -115,9 +114,19 @@ Os valores ficam no seu usuário, fora da pasta do projeto. Para usar OpenAI ou 
 
 **3. Suba as aplicações**
 
+No Linux ou WSL:
+
 ```bash
 ./smartorders.sh start
 ```
+
+No Windows, no macOS ou se o `.sh` não funcionar:
+
+```bash
+dotnet run smartorders.cs start
+```
+
+Os dois fazem o mesmo. O `smartorders.cs` mantém o terminal ocupado enquanto as aplicações rodam, e a primeira execução pode levar alguns minutos.
 
 O script compila e inicia o servidor MCP, a API e, se houver Node.js, o MCP Inspector.
 
@@ -137,8 +146,16 @@ Devem aparecer os pedidos B e A.
 
 **5. Encerre quando terminar**
 
+Use o mesmo script que iniciou as aplicações:
+
 ```bash
 ./smartorders.sh stop
+```
+
+Com o `smartorders.cs`, basta `Ctrl+C`. Também é possível encerrar de outro terminal:
+
+```bash
+dotnet run smartorders.cs stop
 ```
 
 ### Subida manual
@@ -265,7 +282,7 @@ Eles podem falhar de vez em quando, porque dependem das decisões do modelo. O c
 | `OLLAMA_ENDPOINT not configured` ou outra chave `not configured` | Falta configurar a chave. Veja o passo 2 e a seção [Configuração](#configuração) |
 | Aviso de Ollama não encontrado na porta 11434 | Inicie o Ollama com `ollama serve` |
 | Erro de modelo não encontrado | Baixe o modelo com `ollama pull` |
-| `A porta ... já está em uso` | Rode `./smartorders.sh stop` ou encerre o programa que usa a porta |
+| `A porta ... já está em uso` | Rode o `stop` do script que iniciou as aplicações ou encerre o programa que usa a porta |
 | O agente não estima entregas | Confira se o servidor MCP está rodando na porta 3001 |
 | Uma aplicação não inicia | Veja os logs em `.run/` |
 
